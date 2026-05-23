@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS Eat Bite - Special Tasty Food</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Continuous Rotation Animation for Main Food Plate */
+        @keyframes slowRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rotating-plate {
+            animation: slowRotate 25s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F0E1C7] font-sans min-h-screen selection:bg-[#5C2619] selection:text-white">
+    <nav
+        class="bg-[#5C2619] border-b-4 border-[#C49235] p-4 flex justify-between items-center px-6 sticky top-0 z-50 transition-all shadow-lg hover:shadow-[#C49235]/30">
+        <div class="flex items-center space-x-3 group cursor-pointer">
+            <div
+                class="w-12 h-12 bg-black rounded-full overflow-hidden border border-white transition-transform group-hover:scale-105 group-hover:rotate-6">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=150&auto=format&fit=crop"
+                    alt="Logo" class="object-cover h-full w-full">
+            </div>
+            <div>
+                <span class="block text-[#FA44AA] font-black text-xl italic tracking-wide"
+                    style="-webkit-text-stroke: 0.5px white;">PS Eat Bite</span>
+                <span
+                    class="block text-white font-bold text-xs tracking-widest uppercase transition-colors group-hover:text-[#C49235]">Restaurant</span>
+            </div>
+        </div>
+        <div class="hidden md:flex space-x-8 text-black font-extrabold text-lg">
+            <a href="index.html"
+                class="text-white hover:text-[#C49235] transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C49235] after:transition-all hover:after:w-full">Home</a>
+            <a href="about.html"
+                class="hover:text-white transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C49235] after:transition-all hover:after:w-full">About</a>
+            <a href="menu.html"
+                class="hover:text-white transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C49235] after:transition-all hover:after:w-full">Menu</a>
+            <a href="offers.html"
+                class="hover:text-white transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C49235] after:transition-all hover:after:w-full">Order</a>
+        </div>
+        <a href="cart.html" class="text-white text-3xl hover:scale-110 active:scale-95 transition-transform">🛒</a>
+    </nav>
+
+    <div
+        class="flex-1 max-w-md mx-auto w-full bg-[#F0E1C7] pb-12 flex flex-col items-center px-4 relative overflow-hidden">
+        <div class="my-6 relative">
+            <div
+                class="w-72 h-72 rounded-full border-4 border-[#C49235] overflow-hidden shadow-2xl relative z-10 rotating-plate">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=400&auto=format&fit=crop"
+                    alt="Rotating Meal" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <div
+            class="bg-[#CDBC9A] rounded-[30px] p-6 w-full text-center space-y-4 shadow-xl border border-[#B3A07F] z-10 transition-transform hover:scale-[1.01]">
+            <h2 class="text-3xl font-black text-[#5C2619] uppercase tracking-tighter"
+                style="-webkit-text-stroke: 0.5px black;">JUST ONE MORE BITE...!</h2>
+            <h3 class="text-xl font-bold text-white tracking-wide">Special tasty fast food...</h3>
+            <p class="text-black font-semibold text-sm leading-relaxed">
+                Keep it easy with these simple but delicious recipes from make-ahead lunches and midweek meals to
+                fuss-free sides
+            </p>
+        </div>
+
+        <div class="pt-10 z-10">
+            <a href="menu.html"
+                class="bg-[#5C2619] text-white font-black py-3 px-10 rounded-full border-2 border-black hover:bg-black active:scale-95 transition-all shadow-md active:shadow-inner text-xl">
+                Explore Menu →
+            </a>
+        </div>
+    </div>
+</body>
+<footer
+    class="bg-[#5C2619] border-t-4 border-[#C49235] text-white py-6 mt-auto text-center px-5 shadow-[0_-4px_0_#2B140E]">
+    <div class="max-w-md mx-auto space-y-5">
+
+        <div class="space-y-2 text-left">
+            <p class="text-[11px] font-black tracking-widest text-center text-yellow-400 uppercase">⭐ PLAYER RAID
+                REVIEWS ⭐</p>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Smash Burger build
+                    quality ultimate bro!"</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@AnimeFoodie</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Paneer Streak Fry is a
+                    pure legendary level buff."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@GamerBite</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★☆</span> "Pizza crust soft-ah and
+                    rhomba cheesy-ah iruku."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@FoodRaid</span>
+            </div>
+        </div>
+
+        <div
+            class="bg-[#CDBC9A] text-black border-3 border-[#2B140E] p-3 rounded-2xl shadow-[4px_4px_0px_#2B140E] text-xs font-black space-y-2">
+            <p class="text-center text-[#5C2619] text-[11px] tracking-tight uppercase border-b border-black/10 pb-1">
+                📍 1st Floor, PS Complex, Salem (dt)
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 pt-0.5 text-[10px] text-left">
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">📞 CONTACT:</span>
+                    <a href="tel:+919123518753" class="hover:underline text-black font-black">+91 9123518753</a>
+                    <a href="tel:+919578015993" class="hover:underline text-black font-black">+91 9578015993</a>
+                </div>
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">✉️ ENQUIRIES:</span>
+                    <a href="mailto:pseatbite26@gmail.com"
+                        class="text-red-900 font-black underline break-all">pseatbite26@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center space-x-6 text-[11px] font-black">
+            <a href="admin.html" class="text-yellow-400 hover:text-white transition-all">🛡️ ADMIN</a>
+            <a href="menu.html" class="hover:text-yellow-400 transition-colors">🔥 MENU</a>
+            <a href="index.html" class="hover:text-yellow-400 transition-colors">🏠 BASE</a>
+        </div>
+
+        <div class="text-[9px] font-black tracking-widest text-black/30 uppercase pt-1">
+            © 2026 PS EAT BITE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
+
+</html>

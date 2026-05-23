@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS Eat Bite - Anime Order Nexus</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Continuous Anime Spin for Images */
+        @keyframes animeSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .anime-spin-img {
+            animation: animeSpin 20s linear infinite;
+        }
+
+        /* Extreme Shaking Effect on Click */
+        @keyframes impactShake {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            20% {
+                transform: scale(0.92) rotate(-6deg);
+            }
+
+            40% {
+                transform: scale(1.05) rotate(6deg);
+            }
+
+            60% {
+                transform: scale(0.95) rotate(-4deg);
+            }
+
+            80% {
+                transform: scale(1.02) rotate(4deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .animate-shake {
+            animation: impactShake 0.4s ease-in-out;
+        }
+
+        /* Anime Comic Style Border Shadows */
+        .anime-card {
+            background: #CDBC9A;
+            border: 3px solid #2B140E;
+            box-shadow: 5px 5px 0px #2B140E;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .anime-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0px #2B140E;
+        }
+
+        /* Power-up Button Neon Yellow Hover Style */
+        .anime-btn {
+            background-color: #CD4445;
+            border: 2px solid #2B140E;
+            box-shadow: 3px 3px 0px #2B140E;
+            transition: all 0.15s ease-out;
+        }
+
+        .anime-btn:hover {
+            background-color: #FFD700 !important;
+            color: #2B140E !important;
+            box-shadow: 0px 0px 15px #FFD700;
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+
+<body class="bg-[#F0E1C7] min-h-screen flex flex-col font-sans selection:bg-[#5C2619] selection:text-white">
+
+    <nav
+        class="bg-[#5C2619] border-b-4 border-[#C49235] p-4 flex justify-between items-center px-6 sticky top-0 z-50 shadow-[0_4px_0_#2B140E]">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-black rounded-full overflow-hidden border-2 border-white"><img
+                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=150&auto=format&fit=crop"
+                    class="w-full h-full object-cover"></div>
+            <div>
+                <span class="block text-[#FA44AA] font-black text-xl italic tracking-wider"
+                    style="-webkit-text-stroke: 0.5px white; text-shadow: 2px 2px 0px #000;">PS Eat Bite</span>
+                <span class="block text-white font-bold text-xs tracking-widest uppercase">Anime Station</span>
+            </div>
+        </div>
+        <a href="cart.html" class="text-white text-3xl relative transition-transform hover:scale-115">
+            🛒 <span id="cart-count"
+                class="absolute -top-2 -right-2 bg-yellow-400 text-black font-black text-xs w-5 h-5 flex items-center justify-center rounded-full border border-black hidden">0</span>
+        </a>
+    </nav>
+
+    <div class="flex-1 max-w-md mx-auto w-full p-4 space-y-6">
+        <h1 class="text-4xl font-black text-[#5C2619] text-center uppercase tracking-tighter"
+            style="-webkit-text-stroke: 1px black; text-shadow: 3px 3px 0px #C49235;">ORDER MENU</h1>
+
+        <div class="anime-card p-4 rounded-2xl space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-black/20 pb-2">
+                <span class="text-3xl font-black italic text-[#5C2619]" style="-webkit-text-stroke: 0.5px white;">15%
+                    OFF ZONE</span>
+                <span
+                    class="text-sm bg-black text-yellow-400 px-3 py-0.5 rounded-full font-black uppercase">Vibrant</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-white/60 p-3 rounded-xl border-2 border-black flex items-center justify-between">
+                    <div class="w-16 h-16 rounded-full border-2 border-black overflow-hidden bg-orange-100">
+                        <img id="img-paneer"
+                            src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=150&auto=format&fit=crop"
+                            class="w-full h-full object-cover anime-spin-img">
+                    </div>
+                    <div class="flex-1 px-3">
+                        <h3 class="font-black text-base text-black">Paneer Streak Fry</h3>
+                        <p class="text-sm font-black text-[#5C2619]">₹120</p>
+                    </div>
+                    <button
+                        onclick="addWithAnimeEffect(this, 'img-paneer', 'paneer_fry', 'Paneer Streak Fry', 120, '🧀')"
+                        class="anime-btn text-white font-black py-2 px-4 rounded-xl text-xs flex items-center gap-1">
+                        ADD <span>🛒</span>
+                    </button>
+                </div>
+
+                <div class="bg-white/60 p-3 rounded-xl border-2 border-black flex items-center justify-between">
+                    <div class="w-16 h-16 rounded-full border-2 border-black overflow-hidden bg-orange-100">
+                        <img id="img-burger"
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=150&auto=format&fit=crop"
+                            class="w-full h-full object-cover anime-spin-img">
+                    </div>
+                    <div class="flex-1 px-3">
+                        <h3 class="font-black text-base text-black">Veggie Supreme Burger</h3>
+                        <p class="text-sm font-black text-[#5C2619]">₹90</p>
+                    </div>
+                    <button onclick="addWithAnimeEffect(this, 'img-burger', 'veggie_burger', 'Veggie Burger', 90, '🍔')"
+                        class="anime-btn text-white font-black py-2 px-4 rounded-xl text-xs flex items-center gap-1">
+                        ADD <span>🛒</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="anime-card p-4 rounded-2xl space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-black/20 pb-2">
+                <span class="text-3xl font-black italic text-[#5C2619]" style="-webkit-text-stroke: 0.5px white;">10%
+                    OFF ZONE</span>
+                <span
+                    class="text-sm bg-black text-yellow-400 px-3 py-0.5 rounded-full font-black uppercase">Pizza</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <div class="bg-white/60 p-3 rounded-xl border-2 border-black flex items-center justify-between">
+                    <div class="w-16 h-16 rounded-full border-2 border-black overflow-hidden bg-orange-100">
+                        <img id="img-pizza"
+                            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=150&auto=format&fit=crop"
+                            class="w-full h-full object-cover anime-spin-img">
+                    </div>
+                    <div class="flex-1 px-3">
+                        <h3 class="font-black text-base text-black">Loaded Cheesy Pizza</h3>
+                        <p class="text-sm font-black text-[#5C2619]">₹175</p>
+                    </div>
+                    <button onclick="addWithAnimeEffect(this, 'img-pizza', 'cheesy_pizza', 'Cheesy Pizza', 175, '🍕')"
+                        class="anime-btn text-white font-black py-2 px-4 rounded-xl text-xs flex items-center gap-1">
+                        ADD <span>🛒</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-2">
+            <a href="cart.html"
+                class="block w-full bg-[#5C2619] text-yellow-400 border-4 border-black font-black text-center py-4 rounded-2xl text-lg shadow-[4px_4px_0_#000] hover:bg-black transition-transform active:translate-y-1">
+                OPEN SHOPPING BASKET →
+            </a>
+        </div>
+    </div>
+
+    <div id="anime-alert-modal"
+        class="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div
+            class="bg-[#5C2619] border-4 border-black w-full max-w-xs rounded-[24px] p-5 shadow-[8px_8px_0px_#FFD700] relative text-center">
+            <button onclick="closeAnimeModal()"
+                class="absolute top-2 right-4 text-yellow-400 hover:text-white text-3xl font-black focus:outline-none cursor-pointer">×</button>
+            <div
+                class="w-14 h-14 bg-yellow-400 text-black border-2 border-black rounded-full flex items-center justify-center mx-auto text-2xl font-black mb-3 shadow-[3px_3px_0_#000]">
+                ⚡</div>
+            <h3 class="text-lg font-black text-yellow-400 uppercase tracking-widest mb-1">ITEM ACQUIRED!</h3>
+            <p id="modal-msg" class="text-white font-bold text-xs px-1 mb-4">Item sync message line elements...</p>
+            <button onclick="closeAnimeModal()"
+                class="w-full bg-yellow-400 hover:bg-white text-black font-black py-2 rounded-xl border-2 border-black text-xs uppercase tracking-wider transition-colors">OK
+                (CONTINUE)</button>
+        </div>
+    </div>
+
+    <script>
+        function updateBadge() {
+            const cart = JSON.parse(localStorage.getItem('ps_cart')) || [];
+            const countEl = document.getElementById('cart-count');
+            const total = cart.reduce((acc, i) => acc + i.quantity, 0);
+            if (total > 0) {
+                countEl.innerText = total;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+        }
+
+        function addWithAnimeEffect(btnElement, imgId, id, name, price, icon) {
+            // Trigger Shaking Action on Button click
+            btnElement.classList.add('animate-shake');
+            setTimeout(() => btnElement.classList.remove('animate-shake'), 400);
+
+            // Shake corresponding Image as well
+            const img = document.getElementById(imgId);
+            img.classList.add('animate-shake');
+            setTimeout(() => img.classList.remove('animate-shake'), 400);
+
+            // System Storage Logic Update Process
+            let cart = JSON.parse(localStorage.getItem('ps_cart')) || [];
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: id, name: name, price: price, quantity: 1, icon: icon });
+            }
+            localStorage.setItem('ps_cart', JSON.stringify(cart));
+            updateBadge();
+
+            // Fire Anime Theme Alert Modal Window Box
+            document.getElementById('modal-msg').innerText = `${icon} [${name}] successfully added to inventory!`;
+            document.getElementById('anime-alert-modal').classList.remove('hidden');
+        }
+
+        function closeAnimeModal() {
+            document.getElementById('anime-alert-modal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', updateBadge);
+    </script>
+</body>
+<footer
+    class="bg-[#5C2619] border-t-4 border-[#C49235] text-white py-6 mt-auto text-center px-5 shadow-[0_-4px_0_#2B140E]">
+    <div class="max-w-md mx-auto space-y-5">
+
+        <div class="space-y-2 text-left">
+            <p class="text-[11px] font-black tracking-widest text-center text-yellow-400 uppercase">⭐ PLAYER RAID
+                REVIEWS ⭐</p>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Smash Burger build
+                    quality ultimate bro!"</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@AnimeFoodie</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Paneer Streak Fry is a
+                    pure legendary level buff."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@GamerBite</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★☆</span> "Pizza crust soft-ah and
+                    rhomba cheesy-ah iruku."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@FoodRaid</span>
+            </div>
+        </div>
+
+        <div
+            class="bg-[#CDBC9A] text-black border-3 border-[#2B140E] p-3 rounded-2xl shadow-[4px_4px_0px_#2B140E] text-xs font-black space-y-2">
+            <p class="text-center text-[#5C2619] text-[11px] tracking-tight uppercase border-b border-black/10 pb-1">
+                📍 1st Floor, PS Complex, Salem (dt)
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 pt-0.5 text-[10px] text-left">
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">📞 CONTACT:</span>
+                    <a href="tel:+919123518753" class="hover:underline text-black font-black">+91 9123518753</a>
+                    <a href="tel:+919578015993" class="hover:underline text-black font-black">+91 9578015993</a>
+                </div>
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">✉️ ENQUIRIES:</span>
+                    <a href="mailto:pseatbite26@gmail.com"
+                        class="text-red-900 font-black underline break-all">pseatbite26@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center space-x-6 text-[11px] font-black">
+            <a href="admin.html" class="text-yellow-400 hover:text-white transition-all">🛡️ ADMIN</a>
+            <a href="menu.html" class="hover:text-yellow-400 transition-colors">🔥 MENU</a>
+            <a href="index.html" class="hover:text-yellow-400 transition-colors">🏠 BASE</a>
+        </div>
+
+        <div class="text-[9px] font-black tracking-widest text-black/30 uppercase pt-1">
+            © 2026 PS EAT BITE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
+
+</html>

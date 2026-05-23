@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS Eat Bite - Anime Login Nexus</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Form Box Comic Shading Custom Border Style */
+        .anime-form-panel {
+            background: #CDBC9A;
+            border: 4px solid #2B140E;
+            box-shadow: 7px 7px 0px #2B140E;
+        }
+
+        /* Power-up Custom CTA Login Trigger styling */
+        .anime-login-btn {
+            background-color: #CD4445;
+            border: 3px solid #2B140E;
+            box-shadow: 3px 3px 0px #2B140E;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .anime-login-btn:hover {
+            background-color: #FFD700 !important;
+            color: #2B140E !important;
+            box-shadow: 0px 0px 15px #FFD700;
+            transform: scale(1.03);
+        }
+
+        /* Extreme Impact Input Field Highlight Indicators */
+        .anime-input-field {
+            border: 2px solid #2B140E;
+            transition: all 0.2s;
+        }
+
+        .anime-input-field:focus {
+            outline: none;
+            border-color: #FA44AA !important;
+            box-shadow: 0px 0px 10px rgba(250, 68, 170, 0.5);
+            background-color: white !important;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F0E1C7] min-h-screen flex flex-col font-sans text-black selection:bg-[#5C2619] selection:text-white">
+
+    <nav
+        class="bg-[#5C2619] border-b-4 border-[#C49235] p-4 flex justify-between items-center px-6 sticky top-0 z-50 shadow-[0_4px_0_#2B140E]">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-black rounded-full overflow-hidden border-2 border-white"><img
+                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=150&auto=format&fit=crop"
+                    class="w-full h-full object-cover"></div>
+            <span class="text-[#FA44AA] font-black text-xl italic"
+                style="-webkit-text-stroke: 0.5px white; text-shadow: 2px 2px 0px #000;">PS Eat Bite</span>
+        </div>
+        <a href="index.html"
+            class="text-white font-bold text-sm bg-black/20 border border-black px-3 py-1 rounded-xl">HOME 🏠</a>
+    </nav>
+
+    <div class="flex-1 max-w-md mx-auto w-full p-4 flex flex-col justify-center pb-12">
+
+        <div class="anime-form-panel rounded-[28px] p-6 space-y-6 relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 bg-black text-yellow-400 font-black text-[10px] uppercase px-4 py-1 tracking-widest border-l-2 border-b-2 border-black">
+                AUTHENTICATION</div>
+
+            <div class="text-center space-y-1">
+                <h1 class="text-3xl font-black text-[#5C2619] uppercase tracking-tighter"
+                    style="-webkit-text-stroke: 0.5px black;">PLAYER LOGIN</h1>
+                <p class="text-xs font-bold text-black/60 italic">Access your food level save data slot...</p>
+            </div>
+
+            <form onsubmit="executeLoginNode(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-black uppercase tracking-wider text-black">Email Address / Identity
+                        Node:</label>
+                    <input type="email" required placeholder="name@domain.com"
+                        class="anime-input-field w-full bg-white/60 p-3 rounded-xl font-bold text-sm text-black">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-black uppercase tracking-wider text-black">Security Passkey
+                        Code:</label>
+                    <input type="password" required placeholder="••••••••"
+                        class="anime-input-field w-full bg-white/60 p-3 rounded-xl font-bold text-sm text-black">
+                </div>
+
+                <div class="flex justify-between items-center text-xs font-black pt-1">
+                    <label class="flex items-center space-x-1.5 cursor-pointer">
+                        <input type="checkbox" class="accent-[#5C2619] w-4 h-4 border-2 border-black rounded">
+                        <span>Save Session Data</span>
+                    </label>
+                    <a href="#" class="text-red-800 hover:underline">Forgot Key?</a>
+                </div>
+
+                <button type="submit"
+                    class="anime-login-btn w-full text-white font-black py-3.5 rounded-xl uppercase tracking-wider text-sm mt-2">
+                    INITIALIZE LOGIN ⚡
+                </button>
+            </form>
+
+            <div class="border-t border-black/20 pt-4 text-center">
+                <p class="text-xs font-bold text-black/70">
+                    New player on this system network?
+                    <a href="signup.html" class="text-red-800 font-black hover:underline underline-offset-2 ml-1">CREATE
+                        ACCOUNT →</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function executeLoginNode(e) {
+            e.preventDefault();
+            // Core Auth sequence mock integration point
+            alert("🔓 Access granted! Loading user parameters into main data stack...");
+            window.location.href = 'offers.html'; // Send to core application segment page after successful log validation
+        }
+    </script>
+</body>
+
+</html>

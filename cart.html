@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS Eat Bite - Anime Inventory Cart</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .anime-panel {
+            background: #CDBC9A;
+            border: 4px solid #2B140E;
+            box-shadow: 6px 6px 0px #2B140E;
+        }
+
+        .anime-item-row {
+            background: white;
+            border: 2px solid #2B140E;
+            box-shadow: 3px 3px 0px #2B140E;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .anime-item-row:hover {
+            transform: scale(1.01) translateX(2px);
+            border-color: #CD4445;
+        }
+
+        .control-btn {
+            background-color: #5C2619;
+            color: white;
+            border: 1px solid black;
+            transition: all 0.15s;
+        }
+
+        .control-btn:hover {
+            background-color: #FFD700;
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F0E1C7] min-h-screen flex flex-col font-sans text-black">
+
+    <nav class="bg-[#5C2619] border-b-4 border-[#C49235] p-4 flex justify-between items-center px-6 sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-black rounded-full overflow-hidden border border-white"><img
+                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=150&auto=format&fit=crop"
+                    class="w-full h-full object-cover"></div>
+            <span class="text-[#FA44AA] font-black text-xl italic"
+                style="-webkit-text-stroke: 0.5px white; text-shadow: 2px 2px 0px #000;">PS Eat Bite</span>
+        </div>
+        <a href="offers.html"
+            class="bg-yellow-400 border-2 border-black text-black font-black text-xs py-1 px-3 rounded-full uppercase">←
+            Add More</a>
+    </nav>
+
+    <div class="flex-1 max-w-md mx-auto w-full p-4 space-y-6">
+        <h1 class="text-4xl font-black text-[#5C2619] text-center uppercase tracking-tighter"
+            style="-webkit-text-stroke: 1px black; text-shadow: 3px 3px 0px #C49235;">YOUR BASKET</h1>
+
+        <div class="anime-panel rounded-3xl p-5 min-h-[380px] flex flex-col justify-between">
+            <div id="cart-list" class="space-y-3 overflow-y-auto max-h-72 pr-1">
+                <p class="text-center font-black italic py-16 opacity-50">Your basket data is completely missing
+                    elements...</p>
+            </div>
+
+            <div class="pt-4 border-t-2 border-black/20 space-y-3">
+                <div class="flex justify-between items-center text-xl font-black">
+                    <span>Total Amount:</span>
+                    <span id="subtotal-val"
+                        class="text-red-700 bg-white px-3 py-0.5 rounded-xl border border-black shadow-inner">₹0</span>
+                </div>
+                <button onclick="gotoCheckout()" id="checkout-action"
+                    class="w-full bg-[#5C2619] text-yellow-400 font-black py-3.5 rounded-2xl border-2 border-black shadow-[3px_3px_0_#000] hover:bg-black active:translate-y-0.5 transition-transform uppercase tracking-wider text-sm opacity-50 cursor-not-allowed"
+                    disabled>
+                    Proceed To Order Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('ps_cart')) || [];
+
+        function renderCartLayout() {
+            const container = document.getElementById('cart-list');
+            const subtotalEl = document.getElementById('subtotal-val');
+            const checkBtn = document.getElementById('checkout-action');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-12 space-y-2">
+                    <span class="text-5xl block">🥡</span>
+                    <p class="font-black text-gray-700">Inventory Empty! Go select food items.</p>
+                </div>`;
+                subtotalEl.innerText = '₹0';
+                checkBtn.disabled = true;
+                checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            checkBtn.disabled = false;
+            checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                html += `
+                <div class="anime-item-row p-3 rounded-xl flex justify-between items-center text-xs font-black">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${item.icon}</span>
+                        <div>
+                            <p class="text-sm font-black text-black">${item.name}</p>
+                            <p class="text-gray-500">₹${item.price} x ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex border border-black rounded-lg overflow-hidden">
+                            <button onclick="alterQty(${index}, -1)" class="control-btn px-2 py-1 font-black">-</button>
+                            <span class="bg-gray-100 px-3 py-1 flex items-center">${item.quantity}</span>
+                            <button onclick="alterQty(${index}, 1)" class="control-btn px-2 py-1 font-black">+</button>
+                        </div>
+                        <button onclick="dropRow(${index})" class="text-base p-1 hover:scale-110 transition-transform cursor-pointer">🗑️</button>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            subtotalEl.innerText = '₹' + total;
+            localStorage.setItem('ps_subtotal', total);
+        }
+
+        function alterQty(idx, amt) {
+            cart[idx].quantity += amt;
+            if (cart[idx].quantity <= 0) {
+                cart.splice(idx, 1);
+            }
+            localStorage.setItem('ps_cart', JSON.stringify(cart));
+            renderCartLayout();
+        }
+
+        function dropRow(idx) {
+            cart.splice(idx, 1);
+            localStorage.setItem('ps_cart', JSON.stringify(cart));
+            renderCartLayout();
+        }
+
+        function gotoCheckout() { window.location.href = 'checkout.html'; }
+        document.addEventListener('DOMContentLoaded', renderCartLayout);
+    </script>
+</body>
+<footer
+    class="bg-[#5C2619] border-t-4 border-[#C49235] text-white py-6 mt-auto text-center px-5 shadow-[0_-4px_0_#2B140E]">
+    <div class="max-w-md mx-auto space-y-5">
+
+        <div class="space-y-2 text-left">
+            <p class="text-[11px] font-black tracking-widest text-center text-yellow-400 uppercase">⭐ PLAYER RAID
+                REVIEWS ⭐</p>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Smash Burger build
+                    quality ultimate bro!"</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@AnimeFoodie</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★★</span> "Paneer Streak Fry is a
+                    pure legendary level buff."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@GamerBite</span>
+            </div>
+
+            <div
+                class="bg-white/10 border border-black/30 p-2 rounded-xl text-xs font-bold flex justify-between items-center">
+                <p class="text-[#F0E1C7]"><span class="text-yellow-400 font-black">★★★★☆</span> "Pizza crust soft-ah and
+                    rhomba cheesy-ah iruku."</p>
+                <span class="text-[9px] opacity-40 shrink-0 ml-1">@FoodRaid</span>
+            </div>
+        </div>
+
+        <div
+            class="bg-[#CDBC9A] text-black border-3 border-[#2B140E] p-3 rounded-2xl shadow-[4px_4px_0px_#2B140E] text-xs font-black space-y-2">
+            <p class="text-center text-[#5C2619] text-[11px] tracking-tight uppercase border-b border-black/10 pb-1">
+                📍 1st Floor, PS Complex, Salem (dt)
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 pt-0.5 text-[10px] text-left">
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">📞 CONTACT:</span>
+                    <a href="tel:+919123518753" class="hover:underline text-black font-black">+91 9123518753</a>
+                    <a href="tel:+919578015993" class="hover:underline text-black font-black">+91 9578015993</a>
+                </div>
+                <div class="bg-white/60 p-1.5 rounded-lg border border-black flex flex-col justify-center">
+                    <span class="opacity-60 text-[9px]">✉️ ENQUIRIES:</span>
+                    <a href="mailto:pseatbite26@gmail.com"
+                        class="text-red-900 font-black underline break-all">pseatbite26@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center space-x-6 text-[11px] font-black">
+            <a href="admin.html" class="text-yellow-400 hover:text-white transition-all">🛡️ ADMIN</a>
+            <a href="menu.html" class="hover:text-yellow-400 transition-colors">🔥 MENU</a>
+            <a href="index.html" class="hover:text-yellow-400 transition-colors">🏠 BASE</a>
+        </div>
+
+        <div class="text-[9px] font-black tracking-widest text-black/30 uppercase pt-1">
+            © 2026 PS EAT BITE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</footer>
+
+</html>
